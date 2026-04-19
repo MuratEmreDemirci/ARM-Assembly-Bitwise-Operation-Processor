@@ -1,0 +1,56 @@
+    AREA EXAMPLE_3_1a, CODE, READONLY
+    ENTRY
+    EXPORT __main
+
+__main
+    LDR R1, =0x2154          ; R1 baslangiç degeri
+    LDR R2, =0x4E7350B6      ; Ögrenci numarani buraya ekle
+    LDR R4, =0x20001000      ; Baslangiç adresi
+    LDR R0, =0x20000000      ; Bellek adresi yükle
+    LDR R3, =0x6D529861      ; Binary veriyi hex formatinda yükle
+
+    STR R3, [R0]             ; Veriyi bellege yaz
+
+    MOV R5, #0               ; Bit konumu sayaci
+
+process_bits
+    LSR R6, R3, R5           ; 2-bitlik alani ayirmak için kaydir
+    AND R6, R6, #0x3         ; Son iki biti maskele
+
+    CMP R6, #0x3             ; Eger "11" ise, programi bitir
+    BEQ end_program
+
+    CMP R6, #0x0             ; Toplama islemi mi?
+    BEQ do_addition
+
+    CMP R6, #0x1             ; Çikarma islemi mi?
+    BEQ do_subtraction
+
+    CMP R6, #0x2             ; Çarpma islemi mi?
+    BEQ do_multiplication
+
+do_addition
+    ADD R7, R1, R2           ; Toplama islemi
+    STR R7, [R4]             ; Sonucu bellege yaz
+    ADD R4, R4, #4           ; Bellek adresini güncelle
+    B next_iteration
+
+do_subtraction
+    SUB R7, R1, R2           ; Çikarma islemi
+    STR R7, [R4]             ; Sonucu bellege yaz
+    ADD R4, R4, #4           ; Bellek adresini güncelle
+    B next_iteration
+
+do_multiplication
+    UMULL R7, R8, R1, R2     ; Çarpma islemi
+    STR R7, [R4]             ; Sonucu bellege yaz
+    ADD R4, R4, #8           ; Bellek adresini güncelle
+    B next_iteration
+
+next_iteration
+    ADD R5, R5, #2           ; Sonraki 2-bit alanina geç
+    B process_bits
+
+end_program
+    B end_program            ; Sonsuz döngüyle programi durdur
+	END

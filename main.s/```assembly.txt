@@ -1,0 +1,89 @@
+```assembly
+        AREA HOMEWORK4, CODE, READONLY
+        ENTRY
+        EXPORT __main
+
+__main
+
+; =========================================
+; INITIALIZATION
+; =========================================
+
+        LDR R1, =0x2154              ; R1 initial value
+        LDR R2, =0x4E7350B6          ; Student number (CHANGE if needed)
+        LDR R4, =0x20001000          ; Result memory pointer
+        LDR R0, =0x20000000          ; Data memory location
+
+        LDR R3, =0x6D529861          ; Binary data (converted from given sequence)
+        STR R3, [R0]                 ; Store data in memory
+
+        MOV R5, #0                   ; Bit index counter
+
+; =========================================
+; PROCESS LOOP (2-bit each step)
+; =========================================
+
+process_bits
+
+        LSR R6, R3, R5               ; Shift to align bits
+        AND R6, R6, #0x3             ; Extract 2 bits
+
+        CMP R6, #0x3                 ; 11 → END
+        BEQ end_program
+
+        CMP R6, #0x0                 ; 00 → ADD
+        BEQ do_addition
+
+        CMP R6, #0x1                 ; 01 → SUB
+        BEQ do_subtraction
+
+        CMP R6, #0x2                 ; 10 → MUL
+        BEQ do_multiplication
+
+; =========================================
+; ADDITION
+; =========================================
+
+do_addition
+        ADD R7, R1, R2
+        STR R7, [R4]
+        ADD R4, R4, #4
+        B next_iteration
+
+; =========================================
+; SUBTRACTION
+; =========================================
+
+do_subtraction
+        SUB R7, R1, R2
+        STR R7, [R4]
+        ADD R4, R4, #4
+        B next_iteration
+
+; =========================================
+; MULTIPLICATION
+; =========================================
+
+do_multiplication
+        UMULL R7, R8, R1, R2         ; 64-bit result
+        STR R7, [R4]
+        ADD R4, R4, #8
+        B next_iteration
+
+; =========================================
+; NEXT ITERATION
+; =========================================
+
+next_iteration
+        ADD R5, R5, #2               ; Move to next 2 bits
+        B process_bits
+
+; =========================================
+; END
+; =========================================
+
+end_program
+        B end_program
+
+        END
+```

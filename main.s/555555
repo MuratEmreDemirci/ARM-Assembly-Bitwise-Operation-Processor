@@ -1,0 +1,49 @@
+    AREA EXAMPLE_3_1a, CODE, READONLY
+    ENTRY
+    EXPORT __main
+
+__main
+    LDR R1, =0x2154          
+    LDR R2, =0x4E7350B6      
+    LDR R4, =0x20001000      
+    LDR R0, =0x20000000      
+    LDR R3, =0x6D529861      
+
+    STR R3, [R0]             
+    MOV R5, #0               
+
+    LSR R6, R3, R5           
+    AND R6, R6, #0x3         
+
+    CMP R6, #0x3             
+    BEQ 
+
+    CMP R6, #0x0             
+    BEQ 
+
+	CMP R6, #0x1             
+    BEQ 
+
+    CMP R6, #0x2             
+    BEQ 
+
+    ADD R7, R1, R2           
+    STR R7, [R4]             
+    ADD R4, R4, #4           
+    B 
+
+    SUB R7, R1, R2           
+    STR R7, [R4]             
+    ADD R4, R4, #4           
+    B 
+
+    UMULL R7, R8, R1, R2     
+    STR R7, [R4]             
+    ADD R4, R4, #8           
+    B 
+
+    ADD R5, R5, #2           
+    B 
+	
+    B             
+	END

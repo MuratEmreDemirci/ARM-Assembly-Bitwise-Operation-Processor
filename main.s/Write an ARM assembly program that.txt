@@ -1,0 +1,25 @@
+Write an ARM assembly program that:
+
+Initializes the registers as: R1 = 0x2154, R2 = [your student number], R4 = 0x20001000,
+
+Stores the value  "2_01101101010010010100100001100001"(this is written in binary, you can convert it to any format before storing if you need to) into memory address 0x20000000.
+
+Then your program should check this word 2 bit by 2 bit starting from the least significant value and do the operations:
+
+if value is 00 – Perform addition (R1 + R2)
+
+if value is 01 – Perform subtraction (R1 - R2)
+
+if value is 10 – Perform multiplication (R1 * R2) (use umull)
+
+if value is 11 – End the program
+
+After doing the operation store the result into memory address at R4 then:
+
+If addition or subtraction was done: add 4 to R4
+
+If multiplication was done: add 8 to R4
+
+Then moves to the next 2-bit field and repeats until the sequence "11" is encountered which ends the program.
+
+Show all results on necessary windows such as memory,registers,flags etc. also show your crystal frequency and use performance analyzer tool to show how long it takes the machine to run the program.
